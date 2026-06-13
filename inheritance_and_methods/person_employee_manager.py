@@ -155,3 +155,46 @@ Team total salary -> 173250.0 + 105000.0 + 84000.0
 =================================================
 
 """
+class Person:
+    species="Homo sapiens"
+    def __init__(self,name,age):
+        self.name=name; self.age=age
+    def greet(self):
+        return f"Hi, I'm {self.name}, age {self.age}"
+    @staticmethod
+    def is_adult(age):
+        return age>=18
+
+class Employee(Person):
+    company="Acme Corp"; bonus_pct=5
+    def __init__(self,name,age,emp_id,salary):
+        super().__init__(name,age)
+        self.emp_id=emp_id; self.salary=salary
+    def work_intro(self):
+        return f"I work at {Employee.company} as id {self.emp_id}"
+    def apply_bonus(self):
+        self.salary+=self.salary*Employee.bonus_pct/100
+    @classmethod
+    def set_bonus(cls,new_pct):
+        cls.bonus_pct=new_pct
+
+class Manager(Employee):
+    def __init__(self,name,age,emp_id,salary,team):
+        super().__init__(name,age,emp_id,salary)
+        self.team=team
+    def add_member(self,employee):
+        self.team.append(employee)
+    def team_intro(self):
+        return f"I lead a team of {len(self.team)} people."
+    def team_total_salary(self):
+        total=self.salary
+        for e in self.team: total+=e.salary
+        return total
+
+p=Person("Sam",17)
+print(p.greet())
+
+e1=Employee("Alice",25,"E001",100000)
+e2=Employee("Bob",30,"E002",80000)
+print(e1.greet()); print(e1.work_intro())
+print(e2.greet()); print(e2.work_intro())
